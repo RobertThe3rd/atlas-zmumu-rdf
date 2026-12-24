@@ -1,0 +1,19 @@
+tree: mini
+data: data/data_A.2lep.root
+mc: data/mc_361107.Zmumu.2lep.root
+output: data/histograms.root
+plots: plots
+threads: 2
+trigger: trigM
+n_leptons: 2
+abs_pdg_id: 13
+opposite_charge: true
+pt_min_GeV: 25
+abs_eta_max: 2.5
+mass_GeV: [60, 120]
+bin_GeV: 0.5
+shape_only: true
+normalize_GeV: [80, 100]
+lumi_pb_inv: 500  # Approximate period A scale only. Cancels in shape mode.
+fit_GeV: [75, 105]
+pdg_GeV: {mass: 91.1876, width: 2.4952}
