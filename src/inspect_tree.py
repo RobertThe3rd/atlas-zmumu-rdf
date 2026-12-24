@@ -1,7 +1,10 @@
 """Discover trees and branch types, then check energy scales on actual leptons."""
+
 import argparse
 from statistics import median
+
 import ROOT
+
 
 def inspect(path):
     with ROOT.TFile.Open(path) as source:
@@ -15,7 +18,11 @@ def inspect(path):
             for branch in tree.GetListOfBranches():
                 name = branch.GetName()
                 names.add(name)
-                print(name, branch.GetClassName() or branch.GetListOfLeaves().At(0).GetTypeName())
+                print(
+                    name,
+                    branch.GetClassName()
+                    or branch.GetListOfLeaves().At(0).GetTypeName(),
+                )
             for name in ("lep_pt", "lep_E"):
                 if name not in names:
                     continue
@@ -23,9 +30,12 @@ def inspect(path):
                 if n <= 0:
                     raise ValueError(f"No values for {name}")
                 typical = median(tree.GetV1()[i] for i in range(n))
-                print(f"{name} median {typical:.2f} raw, {typical/1000:.3f} GeV if MeV")
+                print(
+                    f"{name} median {typical:.2f} raw, {typical / 1000:.3f} GeV if MeV"
+                )
                 if not 1000 < typical < 1e6:
                     raise ValueError("Check units before converting to GeV")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
