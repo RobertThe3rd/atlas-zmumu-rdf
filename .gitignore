@@ -1,0 +1,19 @@
+# Local ATLAS files and derived ROOT output
+/data/
+*.[rR][oO][oO][tT]
+*.root.*
+*.part
+
+# Python, PyROOT and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+*.pcm
+*.so
+*.d
+
+# Local editor settings
+.vscode/
+.idea/
