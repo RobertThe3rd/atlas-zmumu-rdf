@@ -116,7 +116,7 @@ Edit [cuts.yaml](config/cuts.yaml) to repeat the analysis with different thresho
 
 ## Validation
 
-An independent calculation with Cartesian momentum components reproduced all 245,484 selected collision events and the 223,611 entries in the normalization window. The following regression checks apply to the default configuration. They test reproducibility separately from the statistical quality of the fit.
+An independent TTree::Draw calculation using the expanded invariant-mass formula reproduced both collision counts (245,484 selected and 223,611 in the normalization window). For the first 100 selected pairs, summing Cartesian four-momentum components agreed with the vector implementation to within 2 × 10⁻¹² GeV. The following regression checks apply to the default configuration. They test reproducibility separately from the statistical quality of the fit.
 
 ```bash
 python - <<'PY'
